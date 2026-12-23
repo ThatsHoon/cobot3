@@ -1,5 +1,5 @@
 "use client";
-import { getApiBase } from "@/lib/api";
+import { DEMO, mjpegUrl } from "@/lib/api";
 
 /**
  * 3-카메라 MJPEG grid (REAR / INSPECT / OVERHEAD) — debug 페이지 전용.
@@ -22,11 +22,11 @@ export default function TripleCameraView() {
         {CAMS.map(({ id, label }) => (
           <div key={id} className="relative bg-black min-h-0 flex-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${getApiBase()}/c2/video/mjpeg?camera=${id}`}
+            {!DEMO && <img
+              src={mjpegUrl(id)}
               alt={label}
               className="w-full h-full object-contain"
-            />
+            />}
             <div className="absolute top-1 left-1 px-1.5 py-0.5 text-[10px]
                             bg-black/70 text-phos font-mono tracking-wider">
               {label}

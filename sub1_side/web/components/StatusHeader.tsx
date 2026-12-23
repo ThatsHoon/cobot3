@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ROBOT_ID, LandmarksPayload } from "@/lib/api";
+import { DEMO, ROBOT_ID, LandmarksPayload } from "@/lib/api";
 
 /** 상단 헤더 — robot id, WS 연결, zone, 현지 시간 */
 export default function StatusHeader({
@@ -61,7 +61,7 @@ export default function StatusHeader({
           <span className={`led ${wsOk ? "" : "opacity-40"}`}
                 style={{ color: wsOk ? "var(--phos)" : "var(--alert)" }} />
           <span className={wsOk ? "text-phos" : "text-alert"}>
-            {wsOk ? "STREAM" : "OFFLINE"}
+            {wsOk ? "STREAM" : DEMO ? "DEMO" : "OFFLINE"}
           </span>
         </div>
         <div className="flex flex-col justify-center px-4 text-right leading-none">

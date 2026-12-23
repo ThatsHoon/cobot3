@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getApiBase } from "@/lib/api";
+import { DEMO, getApiBase } from "@/lib/api";
 
 type Status = {
   connected: boolean;
@@ -16,6 +16,7 @@ type Status = {
 export default function DualSenseStatus() {
   const [st, setSt] = useState<Status | null>(null);
   useEffect(() => {
+    if (DEMO) return;
     let alive = true;
     const tick = async () => {
       try {

@@ -14,6 +14,14 @@ export function getApiBase(): string {
   if (port === "" || port === "8000") return `${protocol}//${host}`;
   return `http://${hostname}:8000`;
 }
+/** 백엔드 없이 화면만 공개하는 전시용 빌드(~/thatshoon/demos/build.sh). 네트워크 요청을 보내지 않는다. */
+export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+const NO_BACKEND = "데모 화면입니다. 로봇이 연결되어 있지 않습니다.";
+
+/** 카메라 MJPEG 주소. 전시용 빌드에서는 빈 문자열이라 <img> 를 그리지 않는다. */
+export function mjpegUrl(camera: string): string {
+  return DEMO ? "" : `${getApiBase()}/c2/video/mjpeg?camera=${camera}`;
+}
 export const API_BASE = _STATIC_BASE || "http://localhost:8000"; // SSR 호환용 (fetch 직접 호출 시 fallback)
 export const ROBOT_ID = process.env.NEXT_PUBLIC_GP_ROBOT || "gp0";
 // 디버그(/debug) 페이지가 iframe 으로 임베드하는 Lichtblick(Foxglove) URL.
@@ -27,12 +35,14 @@ export function apiKey(): string {
 }
 
 export async function getJSON<T>(path: string): Promise<T> {
+  if (DEMO) throw new Error(NO_BACKEND);
   const r = await fetch(`${getApiBase()}${path}`, { cache: "no-store" });
   if (!r.ok) throw new Error(`${r.status} ${path}`);
   return r.json();
 }
 
 export async function postJSON<T>(path: string, body: unknown): Promise<T> {
+  if (DEMO) throw new Error(NO_BACKEND);
   const r = await fetch(`${getApiBase()}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-API-Key": apiKey() },
@@ -164,6 +174,7 @@ export function useEvents(onEvent: (e: C2Event) => void) {
   cb.current = onEvent;
 
   useEffect(() => {
+    if (DEMO) return;
     let ws: WebSocket | null = null;
     let ping: ReturnType<typeof setInterval> | null = null;
     let retry: ReturnType<typeof setTimeout> | null = null;

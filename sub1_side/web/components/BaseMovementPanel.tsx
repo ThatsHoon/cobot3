@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { postJSON, ROBOT_ID } from "@/lib/api";
+import { DEMO, postJSON, ROBOT_ID } from "@/lib/api";
 import SettingsPopover from "./SettingsPopover";
 
 type Vec = [number, number, number];
@@ -49,6 +49,7 @@ export default function BaseMovementPanel({ bare = false }: { bare?: boolean }) 
   }, [send]);
 
   useEffect(() => {
+    if (DEMO) return;
     sendTimerRef.current = setInterval(tick, SEND_MS);
     return () => { if (sendTimerRef.current) clearInterval(sendTimerRef.current); };
   }, [tick]);

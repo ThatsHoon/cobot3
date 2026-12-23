@@ -14,7 +14,7 @@ import WindGauge from "@/components/WindGauge";
 import TacticalOpsPanel from "@/components/TacticalOpsPanel";
 import { WeaponSafetyProvider } from "@/components/WeaponSafetyContext";
 import {
-  C2Event, getJSON, ROBOT_ID, useEvents,
+  C2Event, DEMO, getJSON, ROBOT_ID, useEvents,
   LandmarksPayload, PatrolStatePayload, IntruderState, AlertPayload,
   FallPayload, WindState, WeaponState, RoutingStatePayload,
 } from "@/lib/api";
@@ -52,6 +52,7 @@ export default function Page() {
 
   // 초기 스냅샷 폴백 (4초 폴링)
   useEffect(() => {
+    if (DEMO) return;
     const pull = async () => {
       try {
         const [st, gps] = await Promise.all([

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getApiBase } from "@/lib/api";
+import { DEMO, getApiBase } from "@/lib/api";
 
 /**
  * Raw JSON inspector — String JSON 토픽들의 최신 메시지를 펴서 표시.
@@ -13,6 +13,7 @@ export default function RawJsonInspector() {
   const [selected, setSelected] = useState<string>("patrol_state");
 
   useEffect(() => {
+    if (DEMO) return;
     let alive = true;
     const tick = async () => {
       try {

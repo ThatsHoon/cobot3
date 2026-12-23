@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { getApiBase, AlertPayload } from "@/lib/api";
+import { mjpegUrl, AlertPayload } from "@/lib/api";
 import { useWeaponSafety } from "./WeaponSafetyContext";
 
 const INSPECT_W = 1280;
@@ -95,7 +95,7 @@ function TacticalGrid({ tpCounts }: { tpCounts: Record<string, number> }) {
 function useMjpegSrc(camera: CameraId) {
   const [src, setSrc] = useState<string>("");
   useEffect(() => {
-    setSrc(`${getApiBase()}/c2/video/mjpeg?camera=${camera}`);
+    setSrc(mjpegUrl(camera));
   }, [camera]);
   return src;
 }

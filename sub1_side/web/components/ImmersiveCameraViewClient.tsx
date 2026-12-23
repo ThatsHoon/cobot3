@@ -4,7 +4,7 @@ import { OrbitControls, Environment } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import URDFLoader, { URDFRobot } from "urdf-loader";
-import { getApiBase } from "@/lib/api";
+import { DEMO, mjpegUrl } from "@/lib/api";
 
 /**
  * Immersive Camera View — Go2 URDF 메시 + rear/inspect MJPEG sphere wrap.
@@ -34,7 +34,7 @@ const URDF_URL_ENV = process.env.NEXT_PUBLIC_GO2_URDF_URL;
 
 function defaultUrdfUrl(): string {
   if (URDF_URL_ENV) return URDF_URL_ENV;
-  if (typeof window === "undefined") return "";
+  if (DEMO || typeof window === "undefined") return "";
   // WHY: 8766 = isaac-sim-mcp RPC 포트 (HTTP 아님). URDF 파일 서버는 run_urdf_server.sh :8780.
   return "http://192.168.10.94:8780/scene/go2_description/urdf/go2.urdf";
 }
@@ -42,9 +42,10 @@ function defaultUrdfUrl(): string {
 function useMjpegTexture(cam: CamConfig["id"]): THREE.Texture | null {
   const [tex, setTex] = useState<THREE.Texture | null>(null);
   useEffect(() => {
+    if (DEMO) return;
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = `${getApiBase()}/c2/video/mjpeg?camera=${cam}`;
+    img.src = mjpegUrl(cam);
     const t = new THREE.Texture(img);
     t.colorSpace = THREE.SRGBColorSpace;
     t.minFilter = THREE.LinearFilter;
@@ -306,7 +307,8 @@ export default function ImmersiveCameraViewClient({
         <directionalLight position={[-4, 4, -3]} intensity={0.4} color="#aaccff" />
         <pointLight position={[0, -2, 3]} intensity={0.6} color="#ff8844" distance={12} />
 
-        <Environment preset="city" />
+        {/* 환경맵은 외부 CDN 의 HDR 파일이라 전시용 빌드에서는 받지 않는다 */}
+        {!DEMO && <Environment preset="city" />}
 
         <YawGroup yaw={yaw}>
           <Go2Urdf url={url} legQ={legQ} />

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getApiBase, postJSON, ROBOT_ID, LandmarksPayload, IntruderState,
+import { mjpegUrl, postJSON, ROBOT_ID, LandmarksPayload, IntruderState,
          PatrolStatePayload, RoutingStatePayload } from "@/lib/api";
 
 type Pt = { x: number; y: number; yaw?: number };
@@ -82,7 +82,7 @@ export default function MapTrack({
   }, [landmarks, cur]);
 
   useEffect(() => {
-    setOverheadSrc(`${getApiBase()}/c2/video/mjpeg?camera=overhead`);
+    setOverheadSrc(mjpegUrl("overhead"));
   }, []);
 
   useEffect(() => {
@@ -445,7 +445,7 @@ export default function MapTrack({
             overflow-hidden wrapper가 캔버스 밖으로 나가는 부분을 clip함. */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          {overheadSrc && <img
             src={overheadSrc}
             alt="overhead"
             className="w-full h-full object-cover opacity-55"
@@ -453,7 +453,7 @@ export default function MapTrack({
               transform: `scale(${(OVERHEAD_GROUND_HALF / view.extent).toFixed(4)})`,
               transformOrigin: "center center",
             }}
-          />
+          />}
         </div>
         <canvas
           ref={cv}

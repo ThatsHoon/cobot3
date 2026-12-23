@@ -7,7 +7,7 @@ import RawJsonInspector from "@/components/RawJsonInspector";
 import EventLog from "@/components/EventLog";
 import DiagnosticsStrip from "@/components/DiagnosticsStrip";
 import DualSenseStatus from "@/components/DualSenseStatus";
-import { C2Event, useEvents, getApiBase, ROBOT_ID } from "@/lib/api";
+import { C2Event, useEvents, DEMO, getApiBase, ROBOT_ID } from "@/lib/api";
 
 /** 디버그 페이지 — Immersive(URDF+sphere) + Topic Health + RawJSON + DualSense.
  *
@@ -35,6 +35,7 @@ export default function DebugPage() {
   // WS state event 페이로드는 mode/gait/battery/waypoint 만 → odom/leg_q 미포함.
   // 5Hz 폴링: ImmersiveCameraView 의 yaw 회전 + URDF 관절 애니메이션 데이터 소스.
   useEffect(() => {
+    if (DEMO) return;
     let aborted = false;
     const tick = async () => {
       try {

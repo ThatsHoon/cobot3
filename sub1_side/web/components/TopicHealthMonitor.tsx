@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Activity, CircleDot, CircleSlash } from "lucide-react";
-import { getApiBase } from "@/lib/api";
+import { DEMO, getApiBase } from "@/lib/api";
 
 /**
  * Topic health monitor — 1Hz polling /c2/sample → ros_bridge.latest + rx
@@ -34,6 +34,7 @@ export default function TopicHealthMonitor() {
   const [staleSince, setStaleSince] = useState<Record<string, number>>({});
 
   useEffect(() => {
+    if (DEMO) return;
     let alive = true;
     const tick = async () => {
       try {
